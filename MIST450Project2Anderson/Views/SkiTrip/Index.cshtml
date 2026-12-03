@@ -1,0 +1,44 @@
+@model List<SkiTrip>
+
+<div class="text-end">
+    <a asp-action="Create" class="btn btn-primary">Plan a New Trip</a>
+</div>
+
+<h1>My Ski Trips</h1>
+
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="searchTerm" value="@ViewData["SearchTerm"]"
+           class="form-control" placeholder="Search by trip, resort, or city" />
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead>
+    <tr>
+        <th>Trip Name</th>
+        <th>Resort</th>
+        <th>City</th>
+        <th>Trip Date</th>
+        <th>Guests</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.TripName</td>
+            <td>@t.ResortName</td>
+            <td>@t.City</td>
+            <td>@t.TripDate.ToShortDateString()</td>
+            <td>@t.Guests</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@t.SkiTripId">Weather</a> |
+                <a asp-action="Edit" asp-route-id="@t.SkiTripId">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@t.SkiTripId">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
